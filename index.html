@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>솔숲노트</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">솔숲노트</a>
+      <nav aria-label="페이지 바로가기">
+        <a href="#menu">메뉴</a>
+        <a href="#visit">방문 안내</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top" class="wrap">
+    <section class="hero" aria-labelledby="cafe-name">
+      <div class="intro">
+        <h1 id="cafe-name">솔숲노트</h1>
+        <p>책 한 권 읽고 가기 좋은 조용한 카페</p>
+        <a class="menu-link" href="#reservation">메모 남기기 <span aria-hidden="true">↓</span></a>
+      </div>
+      <img src="images/cafe.jpg" alt="푸른 바다가 보이는 나무 창가에 놓인 커피 한 잔" width="1672" height="941">
+    </section>
+
+    <div class="details">
+      <section class="panel" aria-labelledby="menu">
+        <h2 id="menu" tabindex="-1">커피 메뉴</h2>
+        <dl class="prices">
+          <div class="menu-card">
+            <dt>
+              <button type="button" class="menu-photo" aria-label="아메리카노 사진 크게 보기" aria-haspopup="dialog">
+                <img src="images/menu1.jpg" alt="흰 도자기 잔에 담긴 따뜻한 커피" width="1536" height="1024" loading="lazy">
+              </button>
+              <span class="menu-name">아메리카노</span>
+            </dt>
+            <dd>3,900원</dd>
+          </div>
+          <div class="menu-card">
+            <dt>
+              <button type="button" class="menu-photo" aria-label="콜드브루 사진 크게 보기" aria-haspopup="dialog">
+                <img src="images/menu2.jpg" alt="얼음과 커피가 담긴 투명한 유리잔" width="1536" height="1024" loading="lazy">
+              </button>
+              <span class="menu-name">콜드브루</span>
+            </dt>
+            <dd>5,400원</dd>
+          </div>
+          <div class="menu-card">
+            <dt>
+              <button type="button" class="menu-photo" aria-label="핸드드립 사진 크게 보기" aria-haspopup="dialog">
+                <img src="images/menu3.jpg" alt="드리퍼에서 유리 서버로 내리는 커피" width="1536" height="1024" loading="lazy">
+              </button>
+              <span class="menu-name">핸드드립</span>
+            </dt>
+            <dd>8,500원</dd>
+          </div>
+        </dl>
+      </section>
+      <section class="panel visit" aria-labelledby="visit">
+        <h2 id="visit">방문 안내</h2>
+        <h3>영업시간</h3>
+        <p>평일 <strong>08:00~16:00</strong><br>토·일·공휴일은 쉼</p>
+        <h3>오시는 길</h3>
+        <p>바닷가 산책로 근처</p>
+      </section>
+      <section class="panel" aria-labelledby="reservation">
+        <h2 id="reservation" tabindex="-1">메뉴 예약 메모</h2>
+        <p>메모는 이 브라우저에만 저장됩니다. 실제 예약은 카페에 전달되지 않습니다.</p>
+        <form id="reservation-form" novalidate>
+          <div class="reservation-fields">
+            <div>
+              <label for="nickname">별명 (필수)</label>
+              <input id="nickname" name="nickname" type="text" required aria-describedby="nickname-error">
+              <p id="nickname-error" class="field-error" hidden></p>
+            </div>
+            <div>
+              <label for="reservation-menu">메뉴 (필수)</label>
+              <select id="reservation-menu" name="menu" required aria-describedby="reservation-menu-error">
+                <option value="">메뉴를 선택해 주세요</option>
+              </select>
+              <p id="reservation-menu-error" class="field-error" hidden></p>
+            </div>
+            <div>
+              <label for="quantity">개수 (필수)</label>
+              <input id="quantity" name="quantity" type="number" inputmode="numeric" min="1" max="10" step="1" required aria-describedby="quantity-error">
+              <p id="quantity-error" class="field-error" hidden></p>
+            </div>
+            <div>
+              <label for="pickup-time">찾을 시간 (선택)</label>
+              <input id="pickup-time" name="pickupTime" type="time" aria-describedby="pickup-time-error">
+              <p id="pickup-time-error" class="field-error" hidden></p>
+            </div>
+          </div>
+          <button class="menu-link reservation-save" type="submit">저장</button>
+          <p id="reservation-status" role="status"></p>
+        </form>
+        <p id="reservation-count" hidden>예약 0건</p>
+        <p id="reservation-empty" hidden>아직 예약이 없어요. 위에서 메뉴를 골라 남겨 보세요</p>
+        <ul id="reservation-list" aria-label="저장한 예약 메모"></ul>
+      </section>
+    </div>
+  </main>
+  <dialog class="photo-dialog" aria-labelledby="photo-title" aria-describedby="photo-price">
+    <form method="dialog" class="photo-close-form">
+      <button type="submit" class="photo-close" autofocus>닫기</button>
+    </form>
+    <img class="photo-large" alt="">
+    <div class="photo-caption">
+      <h2 id="photo-title"></h2>
+      <p id="photo-price"></p>
+    </div>
+  </dialog>
+</body>
+</html>
